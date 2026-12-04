@@ -24,6 +24,8 @@ def main():
         f.write(LINE)
     # Confirm the line fits the 120-char gate before the judge sees it.
     assert 1 <= len(LINE) <= 120, f"line is {len(LINE)} chars"
+    # The bounty wants one line: no newline characters anywhere.
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
     print(f"Wrote {len(LINE)} chars to {path}")
 
 if __name__ == "__main__":
